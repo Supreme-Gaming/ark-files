@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          target-branch: ${{ github.ref_name }}
+          skip-github-release: ${{ github.ref_name != 'master' }}
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true' && github.ref_name == 'master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check tag matches package.json
+        env:
+          TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          tag="${TAG_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+
+          if [ "$tag" != "$version" ]; then
+            echo "Release tag ${TAG_NAME} does not match package.json ${version}"
+            exit 1
+          fi
+
+      - name: Stage on npm
+        run: |
+          version="$(node -p "require('./package.json').version")"
+
+          if [[ "$version" == *-* ]]; then
+            npm stage publish --provenance --access public --tag beta
+          else
+            npm stage publish --provenance --access public --tag latest
+          fi
