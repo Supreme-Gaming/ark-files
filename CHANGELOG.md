@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.11-beta.3](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.3...v1.0.11-beta.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* bump node ([5dc9f29](https://github.com/Supreme-Gaming/ark-files/commit/5dc9f29a47928351dd031a9bc4101e81e18d0e61))
+* include package lock ([a329d34](https://github.com/Supreme-Gaming/ark-files/commit/a329d34d684af2563c2c9b03101a582e1785995d))
+* rehearse release ([951d7d6](https://github.com/Supreme-Gaming/ark-files/commit/951d7d63ce72bb57e9827b0161588de18932c830))
+* stage publish instead ([4966005](https://github.com/Supreme-Gaming/ark-files/commit/49660057bee1e784183c85127fcbd4d6d4eada75))
+* update repo ownership ([abe0ce2](https://github.com/Supreme-Gaming/ark-files/commit/abe0ce27037f02f3f69097a33b8c789c8c6a9da5))
+
 ## [1.0.10-beta.3](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.2...v1.0.10-beta.3) (2026-12-18)
 
 
