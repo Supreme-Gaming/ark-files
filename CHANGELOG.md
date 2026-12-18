@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.11-beta.3...v2.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* default false for missing and camel case all fields ([#3](https://github.com/Supreme-Gaming/ark-files/issues/3))
+
+### Features
+
+* default false for missing and camel case all fields ([#3](https://github.com/Supreme-Gaming/ark-files/issues/3)) ([3408c1c](https://github.com/Supreme-Gaming/ark-files/commit/3408c1c477cf69213865c4fd846ca059244fd912))
+
 ## [1.0.11-beta.3](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.3...v1.0.11-beta.3) (2026-12-18)
 
 
