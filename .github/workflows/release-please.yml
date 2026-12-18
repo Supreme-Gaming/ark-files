@@ -63,12 +63,12 @@ jobs:
             exit 1
           fi
 
-      - name: Stage on npm
+      - name: Publish to npm
         run: |
           version="$(node -p "require('./package.json').version")"
 
           if [[ "$version" == *-* ]]; then
-            npm stage publish --provenance --access public --tag beta
+            npm publish --provenance --access public --tag beta
           else
-            npm stage publish --provenance --access public --tag latest
+            npm publish --provenance --access public --tag latest
           fi
