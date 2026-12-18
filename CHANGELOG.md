@@ -1,0 +1,9 @@
+# Changelog
+
+## [1.0.10-beta.0](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.9...v1.0.10-beta.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* rehearse release ([951d7d6](https://github.com/Supreme-Gaming/ark-files/commit/951d7d63ce72bb57e9827b0161588de18932c830))
+* stage publish instead ([4966005](https://github.com/Supreme-Gaming/ark-files/commit/49660057bee1e784183c85127fcbd4d6d4eada75))
