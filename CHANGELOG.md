@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.10-beta.3](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.2...v1.0.10-beta.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* update repo ownership ([1459d8b](https://github.com/Supreme-Gaming/ark-files/commit/1459d8babbf2aa9a50c9984a36341944a2623aa6))
+
 ## [1.0.10-beta.2](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.1...v1.0.10-beta.2) (2026-12-18)
 
 
