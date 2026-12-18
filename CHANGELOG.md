@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.10-beta.1](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.0...v1.0.10-beta.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* include package lock ([e120afc](https://github.com/Supreme-Gaming/ark-files/commit/e120afc851e1867e536e42d39df42d6d20251603))
+
 ## [1.0.10-beta.0](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.9...v1.0.10-beta.0) (2026-12-18)
 
 
