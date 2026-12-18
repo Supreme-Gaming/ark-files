@@ -7,6 +7,35 @@ const path = require('path');
 const ArkBinaryParser = require('./ArkBinaryParser');
 const ArkBinaryFormats = require('./ArkBinaryFormats');
 
+function isString(value) {
+    return typeof value === 'string';
+}
+
+function isNumber(value) {
+    return typeof value === 'number';
+}
+
+function isArray(value) {
+    return Array.isArray(value);
+}
+
+// A falsy reader value of the wrong type is empty. 0 and '' stay.
+function missingAsNull(value, isExpectedType) {
+    if (!value && !isExpectedType(value)) {
+        return null;
+    }
+
+    return value;
+}
+
+function readLevel(extraLevel) {
+    if (typeof extraLevel === 'number') {
+        return extraLevel + 1;
+    }
+
+    return missingAsNull(extraLevel, isNumber);
+}
+
 /**
  * ArkFilesData class
  */
@@ -48,7 +77,10 @@ class ArkFilesData {
      * @private
      */
     _attachPlayersToTribe(tribe, players) {
-        tribe.Players = players.filter(player => player.TribeId === tribe.Id);
+        tribe.players = players.filter(player => (
+            typeof player.tribeId === 'number' && player.tribeId === tribe.id
+        ));
+
         return tribe;
     }
 
@@ -60,7 +92,9 @@ class ArkFilesData {
      * @private
      */
     _attachTribeToPlayer(player, tribes) {
-        player.Tribe = tribes.find(tribe => tribe.Id === player.TribeId) || false;
+        player.tribe = tribes.find(tribe => (
+            typeof player.tribeId === 'number' && tribe.id === player.tribeId
+        )) ?? null;
 
         return player;
     }
@@ -139,49 +173,53 @@ class ArkFilesData {
      *
      * @param file
      * @returns {{
-     * Tribe: Tribe|false,
-     * PlayerName: string,
-     * Level: Number,
-     * TotalEngramPoints: Number,
-     * CharacterName: string,
-     * TribeId: Number|false,
-     * SteamId?: Number,
-     * EosId?: string,
-     * PlayerId: Number,
-     * FileCreated: string,
-     * FileUpdated: string
+     * tribe: Tribe|null,
+     * playerName: string|null,
+     * level: Number|null,
+     * totalEngramPoints: Number|null,
+     * characterName: string|null,
+     * tribeId: Number|null,
+     * steamId?: Number,
+     * eosId?: string,
+     * playerId: Number|null,
+     * fileCreated: string,
+     * fileUpdated: string
      * }}
      * @private
      */
     _playerFactory(file) {
         try {
-            let data = this._readFile(file),
-                fileData = fs.statSync(path.join(this.arkFilesDir, file)),
-                binaryParser = new ArkBinaryParser(data, this.format);
+            const data = this._readFile(file);
+            const fileData = fs.statSync(path.join(this.arkFilesDir, file));
+            const binaryParser = new ArkBinaryParser(data, this.format);
+            const extraLevel = binaryParser.getProperty('CharacterStatusComponent_ExtraCharacterLevel', this.format);
 
-            let player =  {
-                Tribe: false,
-                PlayerName: binaryParser.getProperty('PlayerName', this.format),
-                Level: binaryParser.getProperty('CharacterStatusComponent_ExtraCharacterLevel', this.format) + 1,
-                TotalEngramPoints: binaryParser.getProperty('PlayerState_TotalEngramPoints', this.format),
-                CharacterName: binaryParser.getProperty('PlayerCharacterName', this.format),
-                PlayerId: binaryParser.getProperty('PlayerDataID', this.format),
-                FileCreated: util.formatTime(fileData.birthtime),
-                FileUpdated: util.formatTime(fileData.mtime)
+            const player = {
+                tribe: null,
+                playerName: missingAsNull(binaryParser.getProperty('PlayerName', this.format), isString),
+                level: readLevel(extraLevel),
+                totalEngramPoints: missingAsNull(
+                    binaryParser.getProperty('PlayerState_TotalEngramPoints', this.format),
+                    isNumber
+                ),
+                characterName: missingAsNull(binaryParser.getProperty('PlayerCharacterName', this.format), isString),
+                playerId: missingAsNull(binaryParser.getProperty('PlayerDataID', this.format), isNumber),
+                fileCreated: util.formatTime(fileData.birthtime),
+                fileUpdated: util.formatTime(fileData.mtime)
             };
 
             // ASA and ASE use different property names for certain fields
             // or simply don't exist (SteamId and EosId)
-            if(this.format === ArkBinaryFormats.ASA) {
-                player.TribeId = binaryParser.getProperty('TribeID', this.format);
-                player.EosId = binaryParser.getEosId();
+            if (this.format === ArkBinaryFormats.ASA) {
+                player.tribeId = missingAsNull(binaryParser.getProperty('TribeID', this.format), isNumber);
+                player.eosId = binaryParser.getEosId();
             } else {
-                player.TribeId = binaryParser.getProperty('TribeId', this.format);
-                player.SteamId = binaryParser.getSteamId();
+                player.tribeId = missingAsNull(binaryParser.getProperty('TribeId', this.format), isNumber);
+                player.steamId = binaryParser.getSteamId();
             }
 
             // Drop empty or encrypted profiles that have no identity fields
-            if (typeof player.PlayerId !== 'number' && !player.PlayerName) {
+            if (typeof player.playerId !== 'number' && !player.playerName) {
                 return null;
             }
 
@@ -197,62 +235,62 @@ class ArkFilesData {
      *
      * @param file
      * @returns {{
-     * Players: Array,
-     * Name: string,
-     * OwnerId: Number,
-     * Id: Number,
-     * TribeLogs: string[],
-     * TribeMemberNames: string[],
-     * FileCreated: string,
-     * FileUpdated: string
+     * players: Array,
+     * name: string|null,
+     * ownerId: Number|null,
+     * id: Number|null,
+     * tribeLogs: string[]|null,
+     * tribeMemberNames: string[]|null,
+     * fileCreated: string,
+     * fileUpdated: string
      * }}
      * @private
      */
     _tribeFactory(file) {
+        try {
+            const data = this._readFile(file);
+            const fileData = fs.statSync(path.join(this.arkFilesDir, file));
+            const binaryParser = new ArkBinaryParser(data, this.format);
+            const logs = binaryParser.getProperty('TribeLog', this.format);
+            const ownerIdName = this.format === ArkBinaryFormats.ASA ? 'OwnerPlayerDataId' : 'OwnerPlayerDataID';
 
-        try{
-        let data = this._readFile(file),
-            fileData = fs.statSync(path.join(this.arkFilesDir, file)),
-            binaryParser = new ArkBinaryParser(data, this.format);
+            const tribe = {
+                players: [],
+                name: missingAsNull(binaryParser.getProperty('TribeName', this.format), isString),
+                ownerId: missingAsNull(binaryParser.getProperty(ownerIdName, this.format), isNumber),
+                tribeLogs: missingAsNull(logs, isArray),
+                tribeMemberNames: missingAsNull(
+                    binaryParser.getProperty('MembersPlayerName', this.format),
+                    isArray
+                ),
+                fileCreated: util.formatTime(fileData.birthtime),
+                fileUpdated: util.formatTime(fileData.mtime)
+            };
 
-        const logs = binaryParser.getProperty('TribeLog', this.format);
+            // ASE uses TribeId (IntProperty). Some files also have TribeID as a
+            // UInt32 array (allied IDs). Prefer the scalar so we don't treat that
+            // array as this tribe's id. ASA uses TribeID as the scalar.
+            const tribeIdNames = this.format === ArkBinaryFormats.ASA
+                ? ['TribeID', 'TribeId']
+                : ['TribeId', 'TribeID'];
 
-        let tribe = {
-            Players: [],
-            Name: binaryParser.getProperty('TribeName', this.format),
-            OwnerId: binaryParser.getProperty(
-                this.format === ArkBinaryFormats.ASA ? 'OwnerPlayerDataId' : 'OwnerPlayerDataID',
-                this.format
-            ),
-            TribeLogs: logs,
-            TribeMemberNames: binaryParser.getProperty('MembersPlayerName', this.format),
-            FileCreated: util.formatTime(fileData.birthtime),
-            FileUpdated: util.formatTime(fileData.mtime)
-        };
+            tribe.id = null;
 
-        // ASE uses TribeId (IntProperty). Some files also have TribeID as a
-        // UInt32 array (allied IDs). Prefer the scalar so we don't treat that
-        // array as this tribe's id. ASA uses TribeID as the scalar.
-        const tribeIdNames = this.format === ArkBinaryFormats.ASA
-            ? ['TribeID', 'TribeId']
-            : ['TribeId', 'TribeID'];
+            for (const name of tribeIdNames) {
+                const value = binaryParser.getProperty(name, this.format);
 
-        tribe.Id = false;
-        for (const name of tribeIdNames) {
-            const value = binaryParser.getProperty(name, this.format);
-            if (typeof value === 'number') {
-                tribe.Id = value;
-                break;
+                if (typeof value === 'number') {
+                    tribe.id = value;
+                    break;
+                }
             }
-        }
 
-        // Drop zeroed or otherwise unreadable tribe files
-        if (typeof tribe.Id !== 'number' && !tribe.Name) {
-            return null;
-        }
+            // Drop zeroed or otherwise unreadable tribe files
+            if (typeof tribe.id !== 'number' && !tribe.name) {
+                return null;
+            }
 
-        return tribe;
-
+            return tribe;
         } catch (error) {
             console.error(`Error processing tribe file ${file}:`, error);
             return null;

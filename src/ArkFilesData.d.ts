@@ -7,27 +7,28 @@ declare class ArkFilesData {
 
 declare namespace ArkFilesData {
     interface Player {
-        Tribe: Tribe | false;
-        PlayerName: string;
-        Level: number;
-        TotalEngramPoints: number;
-        CharacterName: string;
-        TribeId: number | false;
-        SteamId: number;
-        PlayerId: number;
-        FileCreated: string;
-        FileUpdated: string;
+        tribe: Tribe | null;
+        playerName: string | null;
+        level: number | null;
+        totalEngramPoints: number | null;
+        characterName: string | null;
+        tribeId: number | null;
+        steamId?: number;
+        eosId?: string;
+        playerId: number | null;
+        fileCreated: string;
+        fileUpdated: string;
     }
 
     interface Tribe {
-        Players: Player[];
-        Name: string;
-        OwnerId: number;
-        Id: number;
-        TribeLogs: string[];
-        TribeMemberNames: string[];
-        FileCreated: string;
-        FileUpdated: string;
+        players: Player[];
+        name: string | null;
+        ownerId: number | null;
+        id: number | null;
+        tribeLogs: string[] | null;
+        tribeMemberNames: string[] | null;
+        fileCreated: string;
+        fileUpdated: string;
     }
 }
 

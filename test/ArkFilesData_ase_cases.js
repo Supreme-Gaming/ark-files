@@ -18,6 +18,6 @@ describe('ASE edge-case files', () => {
   it('skips unreadable profiles and zeroed tribes', () => {
     expect(players).to.have.lengthOf(0);
     expect(tribes).to.have.lengthOf(2);
-    expect(tribes.map(tribe => tribe.Id).sort()).to.deep.equal([1025759535, 1810672570]);
+    expect(tribes.map(tribe => tribe.id).sort()).to.deep.equal([1025759535, 1810672570]);
   });
 });

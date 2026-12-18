@@ -32,17 +32,17 @@ let tribes = arkFiles.getTribes();
 ```js
 /**
  * [{
- *   Tribe: Tribe|false,
- *   PlayerName: string,
- *   Level: Number,
- *   TotalEngramPoints: Number,
- *   CharacterName: string,
- *   TribeId: Number|false,
- *   SteamId: Number,          // ASE only
- *   EosId: string,            // ASA only
- *   PlayerId: Number,
- *   FileCreated: string,
- *   FileUpdated: string
+ *   tribe: Tribe|null,
+ *   playerName: string|null,
+ *   level: Number|null,
+ *   totalEngramPoints: Number|null,
+ *   characterName: string|null,
+ *   tribeId: Number|null,
+ *   steamId: Number,          // ASE only
+ *   eosId: string,            // ASA only
+ *   playerId: Number|null,
+ *   fileCreated: string,
+ *   fileUpdated: string
  * }]
  */
 ```
@@ -51,14 +51,14 @@ let tribes = arkFiles.getTribes();
 ```js
 /**
  * [{
- *   Players: Players[],
- *   Name: string,
- *   OwnerId: Number,
- *   Id: Number,
- *   TribeLogs: string[],
- *   TribeMemberNames: string[],
- *   FileCreated: string,
- *   FileUpdated: string
+ *   players: Player[],
+ *   name: string|null,
+ *   ownerId: Number|null,
+ *   id: Number|null,
+ *   tribeLogs: string[]|null,
+ *   tribeMemberNames: string[]|null,
+ *   fileCreated: string,
+ *   fileUpdated: string
  * }]
  */
 ```

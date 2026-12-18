@@ -14,9 +14,9 @@ module.exports = class BinaryParser {
     getProperty(property, format = ArkBinaryFormats.ASE, searchRange = 0) {
         let propertyOffset = this.buffer.indexOf(property);
 
-        // Return false if there is none or if beyond the search range
-        if(propertyOffset === -1) { return false; }
-        if(searchRange > 0 && propertyOffset > searchRange) { return false; }
+        // Missing properties are empty, not a boolean
+        if(propertyOffset === -1) { return null; }
+        if(searchRange > 0 && propertyOffset > searchRange) { return null; }
 
         let offset = propertyOffset + property.length;
 
