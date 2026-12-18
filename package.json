@@ -1,6 +1,6 @@
 {
   "name": "@supremegaming/ark-files",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Read ark player profiles & tribe data from the saved files",
   "main": "src/ArkFilesData.js",
   "types": "src/ArkFilesData.d.ts",

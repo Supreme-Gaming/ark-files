@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/Supreme-Gaming/ark-files/compare/v2.0.0...v2.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* Publish instead of stage ([#15](https://github.com/Supreme-Gaming/ark-files/issues/15)) ([6a7f8e8](https://github.com/Supreme-Gaming/ark-files/commit/6a7f8e814a5bcb013ccedfa9648a6ac7db42115d))
+
 ## [2.0.0](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.11-beta.3...v2.0.0) (2026-12-18)
 
 
