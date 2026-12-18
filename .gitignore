@@ -136,8 +136,5 @@ typings/
 # dotenv environment variables file
 .env
 
-# package lock
-package-lock.json
-
 # Scratchpad test files
 scratch/
