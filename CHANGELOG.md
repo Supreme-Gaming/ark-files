@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.10-beta.2](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.1...v1.0.10-beta.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* bump node ([3108678](https://github.com/Supreme-Gaming/ark-files/commit/3108678bd8ba7705ea7b02131b7d0dd6c1b4caee))
+
 ## [1.0.10-beta.1](https://github.com/Supreme-Gaming/ark-files/compare/v1.0.10-beta.0...v1.0.10-beta.1) (2026-12-18)
 
 
