@@ -25,11 +25,10 @@ jobs:
         id: release
         with:
           target-branch: ${{ github.ref_name }}
-          skip-github-release: ${{ github.ref_name != 'master' }}
 
   publish:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true' && github.ref_name == 'master'
+    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
