@@ -13,7 +13,7 @@ declare namespace ArkFilesData {
         totalEngramPoints: number | null;
         characterName: string | null;
         tribeId: number | null;
-        steamId?: number;
+        steamId?: string;
         eosId?: string;
         playerId: number | null;
         fileCreated: string;

@@ -179,7 +179,7 @@ class ArkFilesData {
      * totalEngramPoints: Number|null,
      * characterName: string|null,
      * tribeId: Number|null,
-     * steamId?: Number,
+     * steamId?: string,
      * eosId?: string,
      * playerId: Number|null,
      * fileCreated: string,
