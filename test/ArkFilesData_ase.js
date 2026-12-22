@@ -26,7 +26,7 @@ describe('Players', () => {
             totalEngramPoints: 10000,
             characterName: 'Timmey',
             tribeId: null,
-            steamId: 76561198123343260,
+            steamId: '76561198123343267',
             playerId: 145285114,
         });
     });

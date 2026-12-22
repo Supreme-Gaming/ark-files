@@ -38,7 +38,7 @@ let tribes = arkFiles.getTribes();
  *   totalEngramPoints: Number|null,
  *   characterName: string|null,
  *   tribeId: Number|null,
- *   steamId: Number,          // ASE only
+ *   steamId: string,          // ASE only, 17-digit Steam64 ID
  *   eosId: string,            // ASA only
  *   playerId: Number|null,
  *   fileCreated: string,

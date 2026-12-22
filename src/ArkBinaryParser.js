@@ -67,8 +67,9 @@ module.exports = class BinaryParser {
 
     /**
      * Get steam ID from ark player file, 17 numbers.
+     * Returned as a string because Steam64 IDs exceed Number.MAX_SAFE_INTEGER.
      * 
-     * @returns {number}
+     * @returns {string|number} 17-digit Steam ID, or -1 when UniqueNetIdRepl is missing
      */
     getSteamId() {
         let identifier = 'UniqueNetIdRepl',
@@ -78,7 +79,7 @@ module.exports = class BinaryParser {
         let start = idOffset + identifier.length + 9,
             end = start + 17;
 
-        return parseInt(this.buffer.toString('utf8', start, end));
+        return this.buffer.toString('utf8', start, end);
     }
 
     /**
@@ -104,7 +105,7 @@ module.exports = class BinaryParser {
     /**
      * Get platform identifier based on the format.
      * 
-     * If the format is ASE, it returns the Steam ID as a number
+     * If the format is ASE, it returns the Steam ID as a string
      * 
      * If the format is ASA, it returns the EOS ID as a string
      *
