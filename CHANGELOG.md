@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/Supreme-Gaming/ark-files/compare/v2.0.1...v3.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* SteamID Precision Fix ([#17](https://github.com/Supreme-Gaming/ark-files/issues/17))
+
+### Bug Fixes
+
+* SteamID Precision Fix ([#17](https://github.com/Supreme-Gaming/ark-files/issues/17)) ([079d8c3](https://github.com/Supreme-Gaming/ark-files/commit/079d8c32eba9e8331b1e6d0045d7183c11944eec))
+
 ## [2.0.1](https://github.com/Supreme-Gaming/ark-files/compare/v2.0.0...v2.0.1) (2026-12-18)
 
 
